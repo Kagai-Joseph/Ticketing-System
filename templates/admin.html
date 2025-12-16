@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2 align="center" class="mb-4">Admin Dashboard</h2>
+<div class="card p-3 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">User</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Priority</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Description</th>
+                    <th scope="col" style="min-width: 200px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <th scope="row">{{ticket.id}}</th>
+                    <td>User #{{ticket.user_id}}</td>
+                    <td><b>{{ticket.title}}</b></td>
+                    <td>
+                        {% if ticket.priority == 'High' %}
+                        <span class="badge badge-danger">High</span>
+                        {% elif ticket.priority == 'Medium' %}
+                        <span class="badge badge-warning">Medium</span>
+                        {% else %}
+                        <span class="badge badge-success">Low</span>
+                        {% endif %}
+                    </td>
+                    <td><span class="badge badge-info">{{ticket.status}}</span></td>
+                    <td><small>{{ticket.description}}</small></td>
+                    <td>
+                        <form method="POST" action="/update-ticket/{{ticket.id}}" class="form-inline">
+                            <select name="status" class="custom-select custom-select-sm mr-2" style="width: 120px;">
+                                <option value="Open" {% if ticket.status=='Open' %}selected{% endif %}>Open</option>
+                                <option value="In Progress" {% if ticket.status=='In Progress' %}selected{% endif %}>In
+                                    Progress</option>
+                                <option value="Closed" {% if ticket.status=='Closed' %}selected{% endif %}>Closed
+                                </option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
